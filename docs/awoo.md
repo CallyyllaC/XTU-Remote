@@ -2,18 +2,17 @@
 
 ## Overview
 
-Originally, I wanted to see whether I could control the XTU S7 Pro Max from a Raspberry Pi Zero. Plugging it in as a USB webcam was rather limiting, so I started looking at what the camera could do over Wi-Fi. I discovered that I could control its native acquisition modes directly without the manufacturer's phone app.
+XTU Remote started with a fairly simple idea: I wanted to see whether I could control my XTU S7 Pro Max using a Raspberry Pi Zero. After finding the USB webcam functionality rather limiting, I started exploring what the camera could do over Wi-Fi without the manufacturer's phone app.
 
-XTU Remote is the little Windows application that came out of that investigation. It has a graphical interface and a command-line interface built on the same HTTP client. The camera records its own photos and video to the SD card, rather than the application recording the low-resolution live preview.
+The result was a small Windows application with a graphical interface and a CLI, allowing me to change settings, control recordings and retrieve the original media directly from the camera.
 
-I wanted the camera to be useful as a camera, not simply a webcam. Being able to access its native modes, read settings back and retrieve original files makes it rather more useful for experimenting with photography.
-
-This is an unofficial, as-is research prototype. It has been investigated on the XTU S7 Pro Max running firmware 20.8.6.1.20261119.G. The CLI was used to collect evidence for the camera investigation. The GUI was intended for my own testing but hasn't been fully exercised on the camera. There is no published portable binary or commitment to ongoing support.
+I ended up using the CLI to automate much of the testing for my [Beyond the Webcam](https://awoo.ltd/workshop/xtu-s7-pro-max-connectivity/) review. The GUI, somewhat ironically, never saw much use. It's there if anyone finds it useful, although it hasn't received the same level of testing.
 
 ## Key features
 
-- Direct local Wi-Fi control without the official phone app or a proprietary SDK.
-- Windows Forms GUI and command-line interface using the same camera client.
-- Native photographic, video and timelapse controls, including reading back accepted settings.
-- Original JPEG, DNG and video retrieval, with companion file discovery and local SHA-256 checksums.
-- Optional RTSP live preview using an externally installed FFmpeg executable.
+- Direct camera control over Wi-Fi, without the manufacturer's phone app.
+- Remote access to camera settings, battery status and storage information.
+- Control over native photography, RAW capture, long exposures, video and timelapse modes.
+- Retrieval of original media, including accompanying RAW files and gyro data.
+- Optional live preview over RTSP using FFmpeg.
+- Command-line interface for scripting and automating camera operations.
