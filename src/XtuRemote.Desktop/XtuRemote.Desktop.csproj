@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms><AssemblyName>XtuRemote</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../XtuRemote.Core/XtuRemote.Core.csproj" /></ItemGroup>
+</Project>

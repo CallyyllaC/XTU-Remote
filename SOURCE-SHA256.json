@@ -1,0 +1,197 @@
+[
+  {
+    "Path": ".gitattributes",
+    "Bytes": 19,
+    "Sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+  },
+  {
+    "Path": ".gitignore",
+    "Bytes": 374,
+    "Sha256": "4242d98e6d76ea9eda5993093f5e63eff21ba7cf6820f9ed442a54b45bf8df98"
+  },
+  {
+    "Path": "build.ps1",
+    "Bytes": 7742,
+    "Sha256": "63df19e0ffc1b1f41c788a04e0b3db97e30cdcf453dd9b978f5712dc78cee958"
+  },
+  {
+    "Path": "Directory.Build.props",
+    "Bytes": 686,
+    "Sha256": "f8d507b45f05ccdb2b11c8f9669955ab75725655ffaa0b6250dd90d4e728c75b"
+  },
+  {
+    "Path": "docs/ACCEPTANCE.md",
+    "Bytes": 4120,
+    "Sha256": "f09a66eaa31c11a37acebf292e650d395b975e89d3ee07c72bdfb26873a57cca"
+  },
+  {
+    "Path": "docs/AUTOMATED-ACCEPTANCE.md",
+    "Bytes": 8882,
+    "Sha256": "4476ce298ad0e78bf0bb3539b9c248fa9bb10f871a56249c7501b03964af8f2f"
+  },
+  {
+    "Path": "docs/CLI.md",
+    "Bytes": 5106,
+    "Sha256": "3d70a0c3b10918c8d99f12a2fcdd7de57016341db8dd9fefd08b6a9299a25020"
+  },
+  {
+    "Path": "docs/HTTP-PROTOCOL.md",
+    "Bytes": 9485,
+    "Sha256": "298adb16a26195380e6b3c0aff93620d451241fd3c597632874cf177b270969d"
+  },
+  {
+    "Path": "docs/KNOWN-LIMITATIONS.md",
+    "Bytes": 5169,
+    "Sha256": "f47ebad4aa4aca940bfa63359da8f1d12f51541e58c4141617488b270ed0810e"
+  },
+  {
+    "Path": "docs/NOMAD-RESULTS.md",
+    "Bytes": 2906,
+    "Sha256": "cc832143e66d1ef10c031651aab3f3299358311025adf07c6d01a815fce16ecf"
+  },
+  {
+    "Path": "docs/RELEASE-REVIEW.md",
+    "Bytes": 871,
+    "Sha256": "20840d244e72739295773808886589ae9528848c9de72382e8e6eb19d9fcfd55"
+  },
+  {
+    "Path": "docs/TEST-RESULTS.md",
+    "Bytes": 3474,
+    "Sha256": "9e91f033227a82bc25e9b9b90492083e479a49f268a867dd3bd4e6d3aeda02b2"
+  },
+  {
+    "Path": "LICENSE",
+    "Bytes": 1074,
+    "Sha256": "3ed6217235614b254a8d1bba0b76ed51bd89742c12c9ef9168e16694e5e4018a"
+  },
+  {
+    "Path": "NuGet.Config",
+    "Bytes": 74,
+    "Sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+  },
+  {
+    "Path": "README.md",
+    "Bytes": 8318,
+    "Sha256": "c4113e64f169db5910452d839c6bcd8931af7497cd3ff49c910f2714d2cc4810"
+  },
+  {
+    "Path": "src/XtuRemote.Cli/CliApplication.cs",
+    "Bytes": 12689,
+    "Sha256": "9240eda1b882be32a0f858f757bd159b0a23b3a7b4fb53d73f2a4c5b8cde877b"
+  },
+  {
+    "Path": "src/XtuRemote.Cli/Program.cs",
+    "Bytes": 236,
+    "Sha256": "e49cd8872d3442e15ef5b2b8f7bc0383ecc0efacf868d7a1260ede432d5ee588"
+  },
+  {
+    "Path": "src/XtuRemote.Cli/XtuRemote.Cli.csproj",
+    "Bytes": 203,
+    "Sha256": "ce9caa5c1a3cc9ca5f88122a2c0ea4612b40e7d0385851d8d7b7204b8c53cba7"
+  },
+  {
+    "Path": "src/XtuRemote.Core/CameraClient.cs",
+    "Bytes": 42831,
+    "Sha256": "b96ff97b10e44d130a1581834a0ea1c3cd3438a5daaa086c7911a73843201a42"
+  },
+  {
+    "Path": "src/XtuRemote.Core/CgiReply.cs",
+    "Bytes": 4237,
+    "Sha256": "0fcd4957fa522528f0d2e1569c75093c52e53b3f29f2ca2892b6510071688fd1"
+  },
+  {
+    "Path": "src/XtuRemote.Core/HttpCameraTransport.cs",
+    "Bytes": 13467,
+    "Sha256": "1bd5cefcbecc11d9e40c0ff4a56726285d15409357962c74cada555b1b8b1afb"
+  },
+  {
+    "Path": "src/XtuRemote.Core/Models.cs",
+    "Bytes": 3911,
+    "Sha256": "74d159aad2a8db2545ce201ff84d62be849eabe75cac4887b16fb3a1da76a45b"
+  },
+  {
+    "Path": "src/XtuRemote.Core/XtuRemote.Core.csproj",
+    "Bytes": 36,
+    "Sha256": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3"
+  },
+  {
+    "Path": "src/XtuRemote.Desktop/MainForm.cs",
+    "Bytes": 24387,
+    "Sha256": "9943749a3015fb0016e9314198d6064b704188e9b32ca3d70f83ecd01f45c610"
+  },
+  {
+    "Path": "src/XtuRemote.Desktop/PreviewPlayer.cs",
+    "Bytes": 8777,
+    "Sha256": "e8640e6c3dfa3151b05a2c33a586ad5fd80e2ba6b8abd28d851e2a0f707000b2"
+  },
+  {
+    "Path": "src/XtuRemote.Desktop/Program.cs",
+    "Bytes": 98,
+    "Sha256": "3d1cd7a2516e15cfb6d41d9aa09c6bdd02a2d79f9f1f38a8edf743e4f26c6d60"
+  },
+  {
+    "Path": "src/XtuRemote.Desktop/XtuRemote.Desktop.csproj",
+    "Bytes": 333,
+    "Sha256": "3a180627e02262d5bf60eda2270b2ae3182e6bf95aba71010dc5d9e3fdbf87e2"
+  },
+  {
+    "Path": "tests/XtuRemote.Tests/FakeCamera.cs",
+    "Bytes": 7833,
+    "Sha256": "ccc860b44f84ac193f48f188d50102a4a60f298131e095d83f1a9ed56eec0788"
+  },
+  {
+    "Path": "tests/XtuRemote.Tests/Program.cs",
+    "Bytes": 29653,
+    "Sha256": "040d79e093244b2eeafdd7fc451291c5d1b7ded53c2d64b2e55d66fb0e7ba862"
+  },
+  {
+    "Path": "tests/XtuRemote.Tests/XtuRemote.Tests.csproj",
+    "Bytes": 380,
+    "Sha256": "320a8d920c53ab55c4bc5d849ed0d5b8624cd283240bf42e13fa3bf7c7933be8"
+  },
+  {
+    "Path": "THIRD-PARTY-NOTICES.md",
+    "Bytes": 2059,
+    "Sha256": "820df7c074292cab63cc7c0565540b8c861eae2a343c06ccad45a75b46960a43"
+  },
+  {
+    "Path": "tools/acceptance/Check Camera Connection.cmd",
+    "Bytes": 555,
+    "Sha256": "66b54171ffeaf7cd826e53bb4eebb2a897a6783c2011777f6d6132c23d4b059b"
+  },
+  {
+    "Path": "tools/acceptance/Check-CameraConnection.ps1",
+    "Bytes": 3505,
+    "Sha256": "b5671b957422f8fb6682c0c5f3c1fe86509e1d65989a1b8f53dbc5a95489339a"
+  },
+  {
+    "Path": "tools/acceptance/README.md",
+    "Bytes": 1180,
+    "Sha256": "9e6711539722100fa912ca6753fb1bb25b0cc49e60489dbc9b9c7fd489034cef"
+  },
+  {
+    "Path": "tools/acceptance/Restore Camera Mode.cmd",
+    "Bytes": 811,
+    "Sha256": "e0934f5641adaea0e24712effc99c400b6f2ac2f8b17dcb2dbf12730fd07ba1d"
+  },
+  {
+    "Path": "tools/acceptance/Run Camera Acceptance.cmd",
+    "Bytes": 1275,
+    "Sha256": "7a4e0f409cdbecc867807254aeeb7df97adee3be65cc4c63770e5e0f19d3903b"
+  },
+  {
+    "Path": "tools/acceptance/Run-CameraAcceptance.ps1",
+    "Bytes": 18775,
+    "Sha256": "980814e12ceb8b0513d204a9a8a78c1f78de2476c85c444000ac8b52975ffeb0"
+  },
+  {
+    "Path": "tools/acceptance/Test-CameraAcceptance.ps1",
+    "Bytes": 10966,
+    "Sha256": "d6a71d811fab23990af144519a325476c5320fc064ad5abe30b4fec9dd2c756d"
+  },
+  {
+    "Path": "tools/acceptance/Test-CliAcceptanceIntegration.ps1",
+    "Bytes": 6790,
+    "Sha256": "5db0339016521a111f79de422716720e483208a0eb396d2186315e8b8d7593cc"
+  }
+]

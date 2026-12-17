@@ -1,0 +1,19 @@
+**/bin/
+**/obj/
+artifacts/
+*.partial-*
+*.user
+
+# Local IDE state
+.vs/
+*.suo
+
+# Camera acceptance evidence may contain private device/network identities.
+**/acceptance-results/
+**/connection-results/
+**/acceptance-test-*/
+**/acceptance-cli-test-*/
+**/acceptance-state.json
+
+# Preview decoder is operator-supplied, never redistributed in source.
+ffmpeg.exe
