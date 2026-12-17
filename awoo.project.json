@@ -1,0 +1,17 @@
+{
+  "$schema": "https://awoo.ltd/schemas/awoo.project.schema.json",
+  "name": "XTU Remote",
+  "summary": "An unofficial Windows application for controlling the XTU S7 Pro Max action camera directly over Wi-Fi, without the phone app.",
+  "status": "prototype",
+  "type": "software",
+  "tags": [
+    "Desktop App",
+    "Windows",
+    "Camera Control"
+  ],
+  "image": "images/awoo-card.png",
+  "content": "docs/awoo.md",
+  "licence": "MIT",
+  "licenceLink": "https://github.com/CallyyllaC/XTU-Remote/blob/main/LICENSE",
+  "licenceLinkText": "View MIT licence ↗"
+}
