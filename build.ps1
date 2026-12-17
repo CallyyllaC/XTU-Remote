@@ -7,8 +7,7 @@ try {
         & dotnet @Arguments
         if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $($Arguments -join ' ')" }
     }
-    Invoke-Dotnet -Arguments @('build','src/XtuRemote.Desktop/XtuRemote.Desktop.csproj','-c','Release','--nologo')
-    Invoke-Dotnet -Arguments @('build','src/XtuRemote.Cli/XtuRemote.Cli.csproj','-c','Release','--nologo')
+    Invoke-Dotnet -Arguments @('build','XtuRemote.sln','-c','Release','--nologo')
     $testArguments = @('run','--project','tests/XtuRemote.Tests/XtuRemote.Tests.csproj','-c','Release')
     if ($RecordedPreview) { $testArguments += @('--','--recorded-preview',[IO.Path]::GetFullPath($RecordedPreview)) }
     Invoke-Dotnet -Arguments $testArguments
@@ -34,7 +33,7 @@ These are automated synthetic/loopback/native-window checks, NOT physical camera
     foreach ($dir in @('src','tests','docs','tools')) {
         $sourceFiles += Get-ChildItem -LiteralPath (Join-Path $projectRoot $dir) -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
     }
-    foreach ($name in @('README.md','LICENSE','THIRD-PARTY-NOTICES.md','Directory.Build.props','NuGet.Config','.gitignore','.gitattributes','build.ps1')) {
+    foreach ($name in @('README.md','LICENSE','THIRD-PARTY-NOTICES.md','Directory.Build.props','NuGet.Config','XtuRemote.sln','.gitignore','.gitattributes','build.ps1')) {
         $sourceFiles += Get-Item -LiteralPath (Join-Path $projectRoot $name)
     }
     $findings = @()

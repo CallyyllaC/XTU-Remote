@@ -1,42 +1,103 @@
 # XTU Remote
 
-An unofficial, as-is Windows research prototype accompanying the Awoo XTU investigation: native camera controls, an RTSP preview and a small CLI. It is not affiliated with or endorsed by XTU. There is no promised support, maintenance programme or compatibility update service.
+A small Windows application I put together whilst investigating the XTU S7 Pro Max. I wanted to control the camera from my PC without having to use the phone app.
 
-The independently written source is the primary deliverable. It uses MIT licensing; third-party components retain their own licences. This repository publishes the independently written source; research articles, original media and binary releases are separate deliverables.
+XTU Remote connects directly over Wi-Fi using HTTP. Both the Windows Forms GUI and CLI use the same camera communication code, with an optional RTSP preview in the GUI.
 
-## What works in the implementation
+This is an unofficial research project, released as-is under the [MIT licence](LICENSE). It isn't affiliated with XTU and comes with no commitment to ongoing support, maintenance or firmware compatibility. This repository contains the source; research articles, original media and any binary releases are separate.
 
-- Direct IPv4 HTTP control without a phone, manufacturer app, proprietary SDK, cloud service or another Awoo application.
-- Identity/firmware, battery/charging, storage and actual acquisition-state reporting.
-- Fresh per-mode menus/options; setting readback and automatic dependent-setting changes.
-- Single Normal/RAW/Long Exposure photographs; ordinary video, Timelapse Photo/Video and the verified Night Scene command branch.
-- Paginated original-file lists, hidden DNG/gyro companion probes, original-byte downloads, cancellation, collision refusal/numbered copies and local SHA256.
-- A single Windows Forms window with native controls, a live preview area and diagnostic log.
-- CLI commands sharing exactly the same camera client.
+Originally, I wanted to see whether I could control this action camera using a Raspberry Pi Zero, which would open up quite a few interesting possibilities.
 
-**Verification boundary:** the HTTP behaviours were physically observed on XTU S7 Pro Max firmware `20.8.6.1.20261119.G`. This refactored application has automated synthetic/loopback tests and a native Windows UI exercise. A bounded Nomad CLI session confirmed identity/settings/catalog reads, a normal photograph, native video retrieval and prior-mode recovery; see docs/NOMAD-RESULTS.md. Full GUI/live-preview and interruption acceptance remain pending. Do not equate simulated tests with hardware acceptance. Other models/firmware are unverified.
+This led me to investigate its webcam functionality, which I found somewhat lacking. I've written a more detailed comparison on my website, with the evidence collected automatically using the CLI included in this project.
 
-See [the current automated test results](docs/TEST-RESULTS.md). Synthetic/loopback tests and optional offline recorded-preview decoding remain distinct from real-camera acceptance.
+The GUI was originally something I put together for testing, but I never actually ended up using it. It should work, and if I find a reason to revisit it, I'll probably test it properly and fix anything I come across. No promises, though.
 
-## Run
+## What can it do?
 
-This repository contains source. Build the GUI/CLI using the commands below before following the executable examples; no portable download is included.
+- Read camera information, firmware, battery and charging status, storage and acquisition state.
+- Change native camera modes and settings, including reading back any settings the camera changes automatically.
+- Take Normal Photo, RAW and Long Exposure photographs.
+- Control ordinary video, photo and video timelapses, and Night Scene recording.
+- Browse the paginated media catalogue, find DNG and gyro companions, and download originals with local SHA-256 checksums.
 
-1. Join the camera's Wi-Fi using Windows. The application does not change network settings. Native Wi-Fi must be active; USB PC Camera requires a different physical state and is not this application's interface.
-2. Open `XtuRemote.exe`, enter the camera address (default `192.168.1.1`) and select **Connect**. The bounded Nomad session used `192.168.0.1`; use the actual camera address supplied by your connection. Close other camera controllers to avoid external state changes.
-3. Preview needs an operator-supplied `ffmpeg.exe`. The application finds it beside the executable or on PATH; otherwise use **Browse**. FFmpeg is **not** included in the proposed binary package. See [dependencies](THIRD-PARTY-NOTICES.md).
-4. Choose a verified native mode and select **Select mode**. Select a setting, retrieve its current choices, then **Apply value**. The log distinguishes requested/accepted values and automatic changes. Direct changes persist.
-5. Use **Take photograph** in a photographic mode, or **Start/Stop native acquisition** in video/time-lapse/Night mode. Long exposures include processing/file-write time. Preview pauses around native operations by default and resumes after safe completion. A manual preview start during recording is an explicitly unverified coexistence trial.
-6. On **Original media**, refresh the catalog, select files and find companions/download. Downloads include available DNG/gyro companions; numbered filenames preserve collisions. A partial transfer is never presented as a completed original.
+No manufacturer app, proprietary camera SDK, internet connection or other application is required.
 
-Cancellation stops waiting/transfers; it cannot physically abort a photograph. A sent operation with unknown outcome is never automatically repeated. Use **Reconcile uncertain state** before another mutation. Reconciliation confirms current idle/stable catalog, not whether an earlier missing trigger never executed. Check the SD card if the outcome remains unclear.
+### Camera compatibility
 
-## CLI examples
+I investigated the HTTP interface on my XTU S7 Pro Max running firmware `20.8.6.1.20261119.G`. Other models and firmware versions haven't been tested.
 
-Optional offline acceptance/recovery launchers are in `tools/acceptance`. A
-portable build copies these beside the executables. See
-[automated acceptance](docs/AUTOMATED-ACCEPTANCE.md) for finite read retries,
-warning/error reporting, verified recovery and the remaining hardware gates.
+A real-camera test on my tablet pc (I have many PC's so this will be refernced as Nomad) confirmed reading camera information, settings and the catalogue, taking a normal photograph, downloading native video and restoring the previous mode.
+
+See the [Nomad results](docs/NOMAD-RESULTS.md) and [automated test results](docs/TEST-RESULTS.md).
+
+## Building
+
+You'll need Windows x64 and the .NET 10 SDK. There are no third-party NuGet dependencies.
+The original build used runtime version 10.0.12.
+
+### Via Visual Studio:
+Open the solution file, build and run as you normally would.
+
+### Via cmd or ps:
+
+From the repository root:
+
+```powershell
+dotnet build src/XtuRemote.Desktop/XtuRemote.Desktop.csproj
+dotnet build src/XtuRemote.Cli/XtuRemote.Cli.csproj
+```
+
+To run the GUI directly:
+
+```powershell
+dotnet run --project src/XtuRemote.Desktop/XtuRemote.Desktop.csproj
+```
+
+The optional PowerShell 7 script builds, tests and creates a source ZIP:
+
+```powershell
+pwsh -NoProfile -File ./build.ps1
+```
+
+Add `-Portable` for a self-contained Windows x64 review package. This may retrieve missing official .NET runtime packs. No portable binary is currently available from the repository.
+
+## Connecting to the camera
+
+1. Enable Wi-Fi on the camera and join its network using Windows. USB PC Camera is a separate mode and isn't used by this application.
+2. Open `XtuRemote.exe`, enter the camera's IP address and select **Connect**. The default is `192.168.1.1`, although my Nomad test used `192.168.0.1`. Use whichever address your camera actually exposes.
+3. Close any other applications controlling the camera before making changes.
+
+XTU Remote doesn't touch the computer's network connection.
+
+### Live preview
+
+For live preview, put `ffmpeg.exe` next to XTU Remote, make it available on PATH, or locate it using **Browse**. FFmpeg isn't bundled and isn't required for camera controls or downloads. See the [third-party notices](THIRD-PARTY-NOTICES.md).
+
+### Changing settings and taking photographs
+
+Select a native camera mode using **Select mode**. You can then choose a setting, retrieve its available values and select **Apply value**.
+
+The camera sometimes accepts a setting only to change it back, or changes another setting as a consequence. XTU Remote reads the values back and logs these changes. Direct setting changes persist.
+
+Use **Take photograph** for stills, or **Start/Stop native acquisition** for video, timelapses and Night Scene. Allow time for processing and saving long exposures.
+
+Preview pauses around native operations by default and resumes after safe completion. Manually starting it during recording hasn't been verified on the camera.
+
+### Retrieving photographs and video
+
+In **Original media**, refresh the catalogue, select files and check for RAW or gyro companions before downloading. Files are copied without processing. Existing files aren't overwritten, downloads either refuse the collision or use numbered filenames. Incomplete transfers aren't treated as finished files.
+
+### If the camera stops responding
+
+Cancelling stops the application waiting or transferring data; it doesn't abort an exposure on the camera. If a shutter response is lost, the application won't automatically send another shutter command. The photograph may already have been taken.
+
+Use **Reconcile uncertain state** before making further changes. It checks that the camera is idle and the catalogue is stable, not whether the original command succeeded. If you're unsure, check the SD card.
+
+**Known issue:** cancelling an optional companion-file lookup after a confirmed acquisition can still leave the GUI or CLI reporting an uncertain state and prevent temporary mode restoration. Check the camera and reconcile before issuing another command.
+
+## CLI
+
+A few examples using the built CLI:
 
 ```powershell
 .\XtuRemote.Cli.exe status --json
@@ -53,34 +114,44 @@ warning/error reporting, verified recovery and the remaining hardware gates.
 .\XtuRemote.Cli.exe preview url
 ```
 
-Filenames in examples are illustrative. Use paths actually returned by your camera. [Full command reference](docs/CLI.md) covers timeouts, exits and cancellation.
+The media path above is an example, use the path returned by your own camera.
 
-## Build and test
+See the [CLI reference](docs/CLI.md) for commands, timeouts, exit codes and cancellation. Optional test and recovery launchers live in `tools/acceptance` and are included in portable builds; the [acceptance notes](docs/AUTOMATED-ACCEPTANCE.md) explain retries, recovery and outstanding camera tests.
 
-Windows x64 and the .NET10 SDK are the intended development environment. There are no third-party NuGet package references. Runtime version10.0.12 is the prepared baseline; normal source builds need the matching installed/cached .NET targeting components. Optional self-contained publishing may retrieve official runtime packs if not cached.
+## Testing
 
 ```powershell
-dotnet build src/XtuRemote.Desktop/XtuRemote.Desktop.csproj
-dotnet build src/XtuRemote.Cli/XtuRemote.Cli.csproj
 dotnet run --project tests/XtuRemote.Tests/XtuRemote.Tests.csproj
-dotnet run --project src/XtuRemote.Desktop/XtuRemote.Desktop.csproj
 ```
 
-The optional packaging script requires PowerShell7: `pwsh -NoProfile -File ./build.ps1` builds/tests and prepares a clean source ZIP; add `-Portable` for a self-contained Windows x64 review package. The optional decoder remains external. Test outputs are under ignored `artifacts/`; tests use synthetic camera responses, loopback HTTP and a synthetic preview-helper process. The native UI test deliberately disables real camera preview. No camera acquisition is triggered by the automated suite. To exercise the real FFmpeg display path without a camera, optionally append `-- --recorded-preview .\sample-preview.mkv` to the test command, using your own local recording and installed FFmpeg; no recording is bundled or required by the default suite.
+Tests use simulated camera responses, local HTTP connections and a simulated preview process. The Windows UI test disables real preview. No camera acquisition is triggered; output goes to `artifacts/`.
 
-## Source map
+With FFmpeg and your own local recording, you can also test decoding and display without a camera:
 
-- `src/XtuRemote.Core/CameraClient.cs`: mode/settings/capture orchestration, actual endpoints and ownership/reconciliation rules.
-- `src/XtuRemote.Core/HttpCameraTransport.cs`: bounded HTTP/1.0, media HEAD and streaming original downloads.
-- `src/XtuRemote.Core/CgiReply.cs`: observed response grammar without JavaScript execution.
-- `src/XtuRemote.Desktop/`: one window and external-process preview supervision.
-- `src/XtuRemote.Cli/`: command parsing/output over the same core.
-- `tests/`: independently authored synthetic fixtures and actual loopback/native-window checks.
+```powershell
+dotnet run --project tests/XtuRemote.Tests/XtuRemote.Tests.csproj -- --recorded-preview .\sample-preview.mkv
+```
 
-Communication source contains XML/inline documentation explaining endpoint parameters, hardware observations, failure modes and verification limits. [Protocol notes](docs/HTTP-PROTOCOL.md), [known limitations/troubleshooting](docs/KNOWN-LIMITATIONS.md), [hardware checklist](docs/ACCEPTANCE.md) and [release review](docs/RELEASE-REVIEW.md) accompany it.
+No recording is bundled or needed for the default tests.
 
-No image processing, benchmarking framework, deletion, formatting, factory reset, network configuration, installer, telemetry, accounts or automatic updates are included. Original JPEG/DNG exposure behaviour is not normalised or altered by this utility.
+## Source code
 
-## Known cancellation issue
+The core client can be used as a reference if you're interested in talking to the camera yourself.
 
-Cancellation during optional companion discovery after confirmed acquisition can still mark the operation uncertain and prevent a temporary mode from being restored. Inspect the actual camera state and use explicit reconciliation before another mutation. Do not automatically retrigger the acquisition. This affects the shared client used by GUI and CLI. The source is published as an as-is research prototype with this limitation; no updated portable binary is included.
+| Location | Purpose |
+| --- | --- |
+| `src/XtuRemote.Core/CameraClient.cs` | Native modes, settings, acquisition and camera state recovery |
+| `src/XtuRemote.Core/HttpCameraTransport.cs` | HTTP/1.0 communication, file probing and streaming downloads |
+| `src/XtuRemote.Core/CgiReply.cs` | Parsing observed camera responses without executing JavaScript |
+| `src/XtuRemote.Desktop/` | Windows Forms interface and FFmpeg preview process |
+| `src/XtuRemote.Cli/` | Command-line interface |
+| `tests/` | Simulated camera responses, local HTTP and Windows UI tests |
+
+The communication code also documents the endpoints, parameters and observed camera behaviour.
+
+- [HTTP protocol notes](docs/HTTP-PROTOCOL.md)
+- [Known limitations and troubleshooting](docs/KNOWN-LIMITATIONS.md)
+- [Hardware testing checklist](docs/ACCEPTANCE.md)
+- [Release review](docs/RELEASE-REVIEW.md)
+
+The application doesn't process or normalise JPEG/DNG files, benchmark the camera, delete media, format storage, reset the camera or configure networks.

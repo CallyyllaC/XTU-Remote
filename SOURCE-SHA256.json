@@ -11,8 +11,8 @@
   },
   {
     "Path": "build.ps1",
-    "Bytes": 7742,
-    "Sha256": "63df19e0ffc1b1f41c788a04e0b3db97e30cdcf453dd9b978f5712dc78cee958"
+    "Bytes": 7617,
+    "Sha256": "f640f4084ccb2926879eba19a9b34adef9b9e8c2682a0b9004546c4c6971722d"
   },
   {
     "Path": "Directory.Build.props",
@@ -71,8 +71,8 @@
   },
   {
     "Path": "README.md",
-    "Bytes": 8318,
-    "Sha256": "c4113e64f169db5910452d839c6bcd8931af7497cd3ff49c910f2714d2cc4810"
+    "Bytes": 8108,
+    "Sha256": "b48c3dfbe299328e863e84bc9eb3a2750c0b5b2bbf5bacd34dc85a6d291cae96"
   },
   {
     "Path": "src/XtuRemote.Cli/CliApplication.cs",
@@ -151,8 +151,8 @@
   },
   {
     "Path": "THIRD-PARTY-NOTICES.md",
-    "Bytes": 2059,
-    "Sha256": "820df7c074292cab63cc7c0565540b8c861eae2a343c06ccad45a75b46960a43"
+    "Bytes": 1829,
+    "Sha256": "fd78d7efc4df3cda2a7cfa5119d59521bf3009699587c3ee2867c43f71701e36"
   },
   {
     "Path": "tools/acceptance/Check Camera Connection.cmd",
@@ -193,5 +193,10 @@
     "Path": "tools/acceptance/Test-CliAcceptanceIntegration.ps1",
     "Bytes": 6790,
     "Sha256": "5db0339016521a111f79de422716720e483208a0eb396d2186315e8b8d7593cc"
+  },
+  {
+    "Path": "XtuRemote.sln",
+    "Bytes": 5810,
+    "Sha256": "89dece17a4ac7028d8a977d0b2c75f4f5cf5b9bd9d32ee5f5a54b79de0f896fe"
   }
 ]

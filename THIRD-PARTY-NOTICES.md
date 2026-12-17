@@ -1,17 +1,26 @@
-# Dependencies and redistribution boundary
+# Third-party notices
 
-The independently written XTU Remote source is [MIT licensed](LICENSE). No proprietary camera library, native camera SDK or other Awoo application is required.
+XTU Remote's own source code is released under the [MIT licence](LICENSE). It does not use a proprietary camera SDK, third-party camera library or another Awoo application.
 
-## .NET / Windows Forms
+## .NET and Windows Forms
 
-Builds use the Microsoft .NET10 SDK and Windows Forms framework. The source projects have no third-party NuGet PackageReference dependencies. A self-contained binary includes Microsoft runtime components, which retain their licences/notices; the packaging script copies the installed runtime-pack licence and third-party notice files into `notices/` and retains any published notices.
+XTU Remote is built using the Microsoft .NET 10 SDK and Windows Forms. There are no third-party NuGet package dependencies.
 
-Primary licence sources: [.NET runtime licence](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT), [.NET runtime third-party notices](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT), [Windows Forms licence](https://github.com/dotnet/winforms/blob/main/LICENSE.TXT), [WindowsDesktop runtime](https://github.com/dotnet/windowsdesktop).
+A self-contained build includes Microsoft runtime components, which remain subject to their respective licences and notices. The packaging script copies the licence and third-party notice files from the installed runtime packs into `notices/`, and retains any notices produced during publishing.
 
-## External FFmpeg
+- [.NET runtime licence](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT)
+- [.NET runtime third-party notices](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT)
+- [Windows Forms licence](https://github.com/dotnet/winforms/blob/main/LICENSE.TXT)
+- [Windows Desktop runtime](https://github.com/dotnet/windowsdesktop)
 
-Preview launches a separately installed/operator-selected FFmpeg executable through standard input/output process boundaries. No FFmpeg code or binary is included in the source ZIP or proposed portable ZIP. Camera controls and CLI do not require it; GUI preview does.
+## FFmpeg
 
-FFmpeg's licence depends on the components enabled in a particular build. A downloaded executable must not be assumed to be wholly LGPL or re-licensed under this project's MIT licence. If a future package bundles FFmpeg, its exact build, corresponding source, licences/notices and redistribution obligations need a separate release review. Binary packaging must not delay delivery of this source implementation.
+The optional GUI preview runs a separately installed FFmpeg executable using standard process input/output. There is no automatic download or install.
 
-Use [FFmpeg's official download guidance](https://ffmpeg.org/download.html) and [licence/legal page](https://ffmpeg.org/legal.html) to choose an appropriate build. [RTSP protocol documentation](https://ffmpeg.org/ffmpeg-protocols.html#rtsp) describes the TCP transport/socket-timeout options used by preview. No automatic decoder download/install or network service is present.
+The source and proposed portable ZIPs contain no FFmpeg code or executable. Camera controls and the CLI don't require it.
+
+FFmpeg's licence depends on how it was built. Not every build is exclusively LGPL-licensed, and XTU Remote's MIT licence does not extend to FFmpeg. Any future bundled release requires a separate review of the exact build, corresponding source, licences, notices and redistribution requirements.
+
+- [FFmpeg downloads](https://ffmpeg.org/download.html)
+- [FFmpeg legal and licensing information](https://ffmpeg.org/legal.html)
+- [FFmpeg RTSP protocol documentation](https://ffmpeg.org/ffmpeg-protocols.html#rtsp) (TCP transport and socket timeout options)
